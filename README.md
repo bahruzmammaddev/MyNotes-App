@@ -169,6 +169,10 @@ npx wrangler pages deploy dist --project-name myappfornotes --branch main
 
 The Pages configuration includes the Service Binding to `mynotes-api`. Production frontend requests use the same-origin `/api` path, so `VITE_API_URL` does not need a production value.
 
+## Roadmap
+
+Planned work is tracked in GitHub Issues. Current proposals cover [search and filtering](https://github.com/bahruzmammaddev/MyNotes-App/issues/1), a [Pomodoro focus timer](https://github.com/bahruzmammaddev/MyNotes-App/issues/2), a [book library](https://github.com/bahruzmammaddev/MyNotes-App/issues/3), an [activity timeline](https://github.com/bahruzmammaddev/MyNotes-App/issues/4), [daily streaks](https://github.com/bahruzmammaddev/MyNotes-App/issues/5), a [mobile app](https://github.com/bahruzmammaddev/MyNotes-App/issues/6), [community sharing](https://github.com/bahruzmammaddev/MyNotes-App/issues/7), and [backend API test coverage](https://github.com/bahruzmammaddev/MyNotes-App/issues/8).
+
 ## License
 
 This project is distributed under the ISC license.
