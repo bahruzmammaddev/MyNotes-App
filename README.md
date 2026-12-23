@@ -1,5 +1,7 @@
 # MyNotes
 
+[![Cloudflare deployment](https://github.com/bahruzmammaddev/MyNotes-App/actions/workflows/cloudflare.yml/badge.svg?branch=main)](https://github.com/bahruzmammaddev/MyNotes-App/actions/workflows/cloudflare.yml)
+
 MyNotes is a simple online notes application built with React, Hono, Cloudflare Workers, and Cloudflare D1. Create an account to write, organize, update, and remove your personal notes from a browser.
 
 The production site is available at [myappfornotes.pages.dev](https://myappfornotes.pages.dev). The source code is hosted in the [MyNotes-App GitHub repository](https://github.com/bahruzmammaddev/MyNotes-App). Its API is served securely at the same origin under `/api` and forwards to the `mynotes-api` Worker.
@@ -137,6 +139,16 @@ npm run test:api
 ```
 
 The API test script targets `http://localhost:8787` by default. Do not point it at production unless you have reviewed its data-cleanup behavior.
+
+## GitHub Actions deployments
+
+The workflow at `.github/workflows/cloudflare.yml` runs tests, lint, frontend build, and a Worker dry run for pull requests and pushes to `main`. A push to `main` then applies pending D1 migrations, deploys `mynotes-api`, builds the frontend, and deploys `myappfornotes.pages.dev` in that order.
+
+Before the first automatic deployment, open the repository's Settings, then Secrets and variables, then Actions, and add `CLOUDFLARE_API_TOKEN` as a repository secret. The account identifier is stored in the `CLOUDFLARE_ACCOUNT_ID` repository variable.
+
+The API token needs Account Settings read access, Workers Scripts edit access, D1 edit access, and Cloudflare Pages edit access for this account. Keep the existing `JWT_SECRET` configured as a Cloudflare Worker secret; the workflow deliberately does not copy it into GitHub.
+
+To enable the optional integrations during each production build, add `CLOUDFLARE_WEB_ANALYTICS_TOKEN` and `GOOGLE_SITE_VERIFICATION` as repository secrets too. Without these optional values, the site still builds and deploys; analytics collection and Search Console verification remain inactive.
 
 ## Deployment
 
