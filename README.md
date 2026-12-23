@@ -169,9 +169,11 @@ npx wrangler pages deploy dist --project-name myappfornotes --branch main
 
 The Pages configuration includes the Service Binding to `mynotes-api`. Production frontend requests use the same-origin `/api` path, so `VITE_API_URL` does not need a production value.
 
-## Roadmap
+## Roadmap and MVP gaps
 
-Planned work is tracked in GitHub Issues. Current proposals cover [search and filtering](https://github.com/bahruzmammaddev/MyNotes-App/issues/1), a [Pomodoro focus timer](https://github.com/bahruzmammaddev/MyNotes-App/issues/2), a [book library](https://github.com/bahruzmammaddev/MyNotes-App/issues/3), an [activity timeline](https://github.com/bahruzmammaddev/MyNotes-App/issues/4), [daily streaks](https://github.com/bahruzmammaddev/MyNotes-App/issues/5), a [mobile app](https://github.com/bahruzmammaddev/MyNotes-App/issues/6), [community sharing](https://github.com/bahruzmammaddev/MyNotes-App/issues/7), and [backend API test coverage](https://github.com/bahruzmammaddev/MyNotes-App/issues/8).
+Planned product work is tracked in GitHub Issues. Feature proposals cover [search and filtering](https://github.com/bahruzmammaddev/MyNotes-App/issues/1), a [Pomodoro focus timer](https://github.com/bahruzmammaddev/MyNotes-App/issues/2), a [book library](https://github.com/bahruzmammaddev/MyNotes-App/issues/3), an [activity timeline](https://github.com/bahruzmammaddev/MyNotes-App/issues/4), [daily streaks](https://github.com/bahruzmammaddev/MyNotes-App/issues/5), a [mobile app](https://github.com/bahruzmammaddev/MyNotes-App/issues/6), and [community sharing](https://github.com/bahruzmammaddev/MyNotes-App/issues/7).
+
+The code review identified MVP gaps around [backend API test coverage](https://github.com/bahruzmammaddev/MyNotes-App/issues/8), [password recovery](https://github.com/bahruzmammaddev/MyNotes-App/issues/9), [session and remember-me controls](https://github.com/bahruzmammaddev/MyNotes-App/issues/10), [Google sign-in](https://github.com/bahruzmammaddev/MyNotes-App/issues/11), [note category, pin, and archive controls](https://github.com/bahruzmammaddev/MyNotes-App/issues/12), [note-load errors and retry](https://github.com/bahruzmammaddev/MyNotes-App/issues/13), [delete confirmation](https://github.com/bahruzmammaddev/MyNotes-App/issues/14), [account deletion and data export](https://github.com/bahruzmammaddev/MyNotes-App/issues/15), [API validation and ownership constraints](https://github.com/bahruzmammaddev/MyNotes-App/issues/16), [unsaved note protection](https://github.com/bahruzmammaddev/MyNotes-App/issues/17), [avatar URL validation](https://github.com/bahruzmammaddev/MyNotes-App/issues/18), and [email verification](https://github.com/bahruzmammaddev/MyNotes-App/issues/19).
 
 ## License
 
