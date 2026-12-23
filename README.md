@@ -1,95 +1,51 @@
 # MyNotes
 
-MyNotes — React, Hono və Cloudflare D1 üzərində qurulmuş tam funksional not idarəetmə tətbiqidir.
-İstifadəçi qeydiyyatdan keçə, daxil ola, profilini redaktə edə və yalnız özünə məxsus notları yarada, dəyişdirə və silə bilər.
+MyNotes is a simple online notes application built with React, Hono, Cloudflare Workers, and Cloudflare D1. Create an account to write, organize, update, and remove your personal notes from a browser.
 
-## İcarəçi ekranları
+The production site is available at [myappfornotes.pages.dev](https://myappfornotes.pages.dev). The source code is hosted in the [MyNotes-App GitHub repository](https://github.com/bahruzmammaddev/MyNotes-App). Its API is served securely at the same origin under `/api` and forwards to the `mynotes-api` Worker.
+
+## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/demo1.png" alt="MyNotes giriş ekranı" width="49%" />
-  <img src="docs/screenshots/demo2.png" alt="MyNotes qeydiyyat ekranı" width="49%" />
+  <img src="docs/screenshots/demo1.png" alt="MyNotes sign-in page" width="49%" />
+  <img src="docs/screenshots/demo2.png" alt="MyNotes registration page" width="49%" />
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/demo3.png" alt="MyNotes notlar ekranı" width="49%" />
-  <img src="docs/screenshots/demo4.png" alt="MyNotes profil ekranı" width="49%" />
+  <img src="docs/screenshots/demo3.png" alt="MyNotes notes page" width="49%" />
+  <img src="docs/screenshots/demo4.png" alt="MyNotes profile page" width="49%" />
 </p>
 
-## Əsas imkanlar
+## Features
 
-- JWT ilə qeydiyyat, giriş və çıxış
-- Tənzimlənən istifadəçi profili
-- Not yaratma, baxma, yeniləmə və silmə
-- Not kateqoriyası, saxlanma və arxivləmə sahələri
-- İstifadəçiyə məxsus məlumatların məhdudlaşdırılması
-- API səviyyəsində CORS, security headers və rate limit
-- Cloudflare Workers və D1 üzərində serverless backend
-- Vite və Vitest ilə frontend testləri
+MyNotes supports account registration and sign-in, profile editing, and private, account-associated notes. Notes can be created, updated, deleted, categorized, pinned, and archived. The application uses JWT authentication, Cloudflare D1 for persistent storage, and Cloudflare rate limiting for API requests.
 
-## Texnologiyalar
+## Technology
 
-### Frontend
+The frontend uses React 19, React Router, Vite, Tailwind CSS, React Hook Form, and Zod. Vitest, Testing Library, and ESLint provide frontend testing and quality checks.
 
-- React 19
-- React Router 7
-- Vite 8
-- Tailwind CSS 4
-- React Hook Form
-- Zod
-- Vitest və Testing Library
-- ESLint
+The backend uses Hono, Cloudflare Workers, Cloudflare D1, Jose, bcryptjs, and Wrangler. Cloudflare Pages Functions forward same-origin `/api/*` requests to the Worker through a Service Binding.
 
-### Backend
+## Repository structure
 
-- Hono
-- Cloudflare Workers
-- Cloudflare D1 (SQLite)
-- JWT/Jose
-- bcryptjs
-- Wrangler
+The `frontend/src/pages` directory contains the application pages, including the public landing page. The `frontend/src/components` directory contains UI components, and `frontend/src/api` contains the API client. Public SEO files are in `frontend/public`; the Pages Function and its Wrangler configuration are in `frontend/functions` and `frontend/wrangler.jsonc`.
 
-## Layihə strukturu
+The `backend/controllers`, `backend/models`, and `backend/routes` directories contain API behavior, database operations, and route definitions. The D1 migration is in `backend/migrations`. Screenshots for this document are in `docs/screenshots`.
 
-```text
-MyNotes-App/
-├── backend/
-│   ├── controllers/        # API iş məntiqi
-│   ├── middleware/         # JWT autentifikasiya
-│   ├── migrations/         # D1 SQLite migrasiyaları
-│   ├── models/             # Database əməliyyatları
-│   ├── routes/             # Hono route-ları
-│   ├── scripts/            # API test scripti
-│   └── src/                # Worker və tətbiq konfiqurasiyası
-├── frontend/
-│   ├── public/             # Statik resurslar
-│   └── src/
-│       ├── api/            # Backend API klienti
-│       ├── components/     # UI və funksional komponentlər
-│       ├── context/        # Authentication və notes state-i
-│       ├── hooks/         # Yenidən istifadə olunan hook-lar
-│       ├── pages/          # Səhifə komponentləri
-│       ├── routes/         # Public/protected route-lar
-│       └── test/           # Vitest testləri
-└── docs/screenshots/       # README üçün ekran görüntüləri
-```
+## Requirements
 
-## Tələblər
+Use Node.js 20 or newer and npm. Cloudflare deployment requires a Cloudflare account and an authenticated Wrangler CLI. Run `npx wrangler login` once before deploying.
 
-- Node.js 20 və ya daha yeni versiya
-- npm
-- Cloudflare hesabı
-- Wrangler autentifikasiyası
-
-## Lokal işə salma
-
-### 1. Reponu klonlayın
+## Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/bahruzmammaddev/MyNotes-App.git
 cd MyNotes-App
 ```
 
-### 2. Frontend-i quraşdırın və işə salın
+## Run locally
+
+Install and start the frontend from its directory:
 
 ```bash
 cd frontend
@@ -97,11 +53,7 @@ npm install
 npm run dev
 ```
 
-Frontend standart olaraq `http://localhost:5173` ünvanında başlayır.
-
-### 3. Backend-i quraşdırın və işə salın
-
-Yeni terminaldə:
+The Vite development server runs at `http://localhost:5173`. In another terminal, install and start the Worker:
 
 ```bash
 cd backend
@@ -109,150 +61,102 @@ npm install
 npm run dev
 ```
 
-Backend Wrangler ilə lokal Cloudflare Worker olaraq işə düşür. Hazır mənbəyə görə backend portu Wrangler default portudur.
+The local frontend API base defaults to `http://localhost:8787/api`. You can override it with `VITE_API_URL` in `frontend/.env.local`. The backend's local `JWT_SECRET` belongs in `backend/.dev.vars`; do not commit real secrets.
 
-## Ətraf mühit dəyişənləri
+## Cloudflare resources
 
-Frontend Vite mühit dəyişəni olaraq API ünvanını alır:
+The production Pages project is named `myappfornotes` and serves `https://myappfornotes.pages.dev`. The Worker is named `mynotes-api` and uses the D1 database named `mynotes-db`, whose schema contains the `users` and `notes` tables. Pages routes API requests to the Worker through a Service Binding.
 
-```env
-VITE_API_URL=http://localhost:8787
-```
-
-Backenddə Cloudflare secret kimi `JWT_SECRET` müəyyən edilməlidir:
-
-```bash
-wrangler secret put JWT_SECRET
-```
-
-`backend/wrangler.jsonc` daxilində aşağıdakı ayarlar mövcuddur:
-
-- `CLIENT_URL`: Frontend domeni
-- `NODE_ENV`: Runtime mühiti
-- `DB`: Cloudflare D1 binding-i
-- `API_LIMITER`: Cloudflare rate limit binding-i
-
-Həssas məlumatları Git reponuza əlavə etməyin.
-
-## D1 verilənlər bazası
-
-Lokal və ya remote D1 bazasında migrasiyanı tətbiq edin:
+The `JWT_SECRET` is a Cloudflare Worker secret. Set it before deploying the Worker:
 
 ```bash
 cd backend
-npx wrangler d1 migrations apply mynotes-db
+npx wrangler secret put JWT_SECRET
 ```
 
-Migrasiya `users` və `notes` cədvəllərini yaradır. Notlar `user_id` sahəsi ilə istifadəçilərə bağlıdır və istifadəçi silindikdə onun notları da silinir.
+The Worker configuration sets `CLIENT_URL` to the Pages site, defines the D1 binding, and configures a limit of 300 requests per minute per client IP. The Pages Function uses the Worker Service Binding, so the browser does not need to call the standalone `workers.dev` hostname.
 
-## API marşrutları
-
-### Health və məlumat
-
-| Metod | Endpoint | Təsvir | Auth |
-|---|---|---|---|
-| GET | `/api/health` | API sağlamlıq statusu | Xeyr |
-| GET | `/api` | API məlumatı və endpoint siyahısı | Xeyr |
-| GET | `/api/db-test` | D1 cədvəllərini yoxlamaq | Xeyr |
-
-### Autentifikasiya
-
-| Metod | Endpoint | Təsvir | Auth |
-|---|---|---|---|
-| POST | `/api/auth/register` | Yeni istifadəçi yaratmaq | Xeyr |
-| POST | `/api/auth/login` | Daxil olmaq | Xeyr |
-| POST | `/api/auth/logout` | Çıxış etmək | Bəli |
-| GET | `/api/auth/me` | Cari istifadəçi | Bəli |
-
-### Profil
-
-| Metod | Endpoint | Təsvir | Auth |
-|---|---|---|---|
-| GET | `/api/profile` | Profil məlumatı | Bəli |
-| PUT | `/api/profile` | Profil məlumatını yeniləmək | Bəli |
-
-### Notlar
-
-| Metod | Endpoint | Təsvir | Auth |
-|---|---|---|---|
-| GET | `/api/notes` | İstifadəçinin bütün notları | Bəli |
-| GET | `/api/notes/:id` | Bir notun məlumatı | Bəli |
-| POST | `/api/notes` | Yeni not yaratmaq | Bəli |
-| PUT | `/api/notes/:id` | Notu tam yeniləmək | Bəli |
-| PATCH | `/api/notes/:id` | Not sahələrini yeniləmək | Bəli |
-| DELETE | `/api/notes/:id` | Notu silmək | Bəli |
-
-Qorunan endpointlər `Authorization: Bearer <token>` başlığı tələb edir.
-
-## Skriptlər
-
-### Frontend
-
-```bash
-cd frontend
-npm run dev       # Lokal development server
-npm run build     # Production build
-npm run preview   # Build nəticəsini önizləmək
-npm run test      # Testləri watch rejimində işə salmaq
-npm run test:run  # Testləri bir dəfə işə salmaq
-npm run lint      # ESLint yoxlaması
-```
-
-### Backend
+Apply the database migration to the remote D1 database with:
 
 ```bash
 cd backend
-npm run dev       # Lokal Wrangler server
-npm run start     # Wrangler development server
-npm run deploy    # Cloudflare Workers-ə deploy
-npm run test:api  # API endpoint test scripti
+npx wrangler d1 migrations apply mynotes-db --remote
 ```
 
-## Test və keyfiyyət
+## Search engine optimization
 
-Frontend üçün Vitest və Testing Library testləri mövcuddur:
+The public home page contains descriptive page content and semantic headings. The HTML includes a page title, meta description, canonical URL, Open Graph metadata, Twitter metadata, and `WebApplication` structured data. `frontend/public/robots.txt` allows crawling of the public landing page while excluding the API and account-only routes. `frontend/public/sitemap.xml` lists the canonical home page at `https://myappfornotes.pages.dev/`.
+
+To connect Google Search Console, create a URL-prefix property for `https://myappfornotes.pages.dev/`, choose HTML-tag verification, and copy the verification value. Provide it as `VITE_GOOGLE_SITE_VERIFICATION` during the production build. The Vite build adds the verification meta tag only when this value is present. After verification, submit `https://myappfornotes.pages.dev/sitemap.xml` in Search Console.
+
+Technical SEO makes the site easier to crawl and understand, but it cannot guarantee a particular Google position. Ranking depends on relevance, competition, authority, content quality, and time for indexing.
+
+## Cloudflare Web Analytics
+
+The frontend supports the Cloudflare Web Analytics beacon. In the Cloudflare dashboard, open Web Analytics, add `myappfornotes.pages.dev`, and copy the site token from the generated snippet. Set that token as `VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN` at build time. The beacon is omitted when the variable is empty, so no fake token or unwanted tracking request is shipped.
+
+A production build with both optional SEO integrations can be created as follows:
 
 ```bash
 cd frontend
+VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN=<cloudflare-site-token> \
+VITE_GOOGLE_SITE_VERIFICATION=<google-verification-value> \
+npm run build
+npx wrangler pages deploy dist --project-name myappfornotes --branch main
+```
+
+Replace both placeholders with the values from the corresponding dashboards. Web Analytics is privacy-focused and does not use cookies. Its beacon token is public site configuration, not an API secret.
+
+## API routes
+
+Authentication routes are `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, and `GET /api/auth/me`. Logout and the current-user endpoint require a bearer token where applicable.
+
+Profile routes are `GET /api/profile` and `PUT /api/profile`. Both require authentication.
+
+Notes routes are `GET /api/notes`, `GET /api/notes/:id`, `POST /api/notes`, `PUT /api/notes/:id`, `PATCH /api/notes/:id`, and `DELETE /api/notes/:id`. All note routes require `Authorization: Bearer <token>`.
+
+The health endpoint is `GET /api/health`. The API information endpoint is `GET /api`.
+
+## Development commands
+
+Run frontend development, tests, lint, and production build from `frontend`:
+
+```bash
+npm run dev
 npm run test:run
 npm run lint
 npm run build
 ```
 
-Backend API canlı serverə qarşı əl ilə və ya `test-api` scripti ilə yoxlana bilər. Scriptin istifadə etdiyi API ünvanı lokal və remote konfiqurasiyaya uyğunlaşdırılmalıdır.
+Run the Worker locally, deploy it, or execute its API test script from `backend`:
 
-## Deploy
+```bash
+npm run dev
+npm run deploy
+npm run test:api
+```
 
-### Frontend
+The API test script targets `http://localhost:8787` by default. Do not point it at production unless you have reviewed its data-cleanup behavior.
 
-Vite tətbiqini Cloudflare Pages və ya seçilmiş static hosting platformasına deploy edin:
+## Deployment
+
+Deploy the Worker after authenticating Wrangler and applying the D1 migration:
+
+```bash
+cd backend
+npm run deploy
+```
+
+Build and deploy the Pages site from `frontend`:
 
 ```bash
 cd frontend
 npm run build
+npx wrangler pages deploy dist --project-name myappfornotes --branch main
 ```
 
-Yaradılan `dist/` qovluğu publish olunmalıdır. Production mühitində `VITE_API_URL` backend Worker-un URL-i kimi müəyyən edilməlidir.
+The Pages configuration includes the Service Binding to `mynotes-api`. Production frontend requests use the same-origin `/api` path, so `VITE_API_URL` does not need a production value.
 
-### Backend
+## License
 
-Cloudflare Worker konfiqurasiyasını deploymentə uyğun olaraq yeniləyin və deploy edin:
-
-```bash
-cd backend
-npx wrangler secret put JWT_SECRET
-npm run deploy
-```
-
-Deploydən sonra Worker URL-i ilə frontend `VITE_API_URL` və backend `CLIENT_URL` ayarlarını bir-biri ilə uyğunlaşdırmaq lazımdır.
-
-## Kontribusiya
-
-1. Yeni branch yaradın.
-2. Dəyişiklikləri müvafiq frontend və ya backend modullarında edin.
-3. Lint, test və build yoxlamalarını keçirin.
-4. Təsviri commit və pull request yaradın.
-
-## Lisenziya
-
-Bu layihə `ISC` lisenziyası altında paylanır.
+This project is distributed under the ISC license.

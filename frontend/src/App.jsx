@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom"
 
+import Home from "./pages/Home"
 import Login from "./pages/Login"
 import Notes from "./pages/Notes"
 import Profile from "./pages/Profile"
@@ -12,6 +13,7 @@ function App() {
     return (
         <Routes>
             <Route element={<PublicRoute />}>
+                <Route path="/" element={<Home />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
             </Route>
@@ -23,8 +25,7 @@ function App() {
                 </Route>
             </Route>
 
-            <Route path="/" element={<Navigate to="/notes" replace />} />
-            <Route path="*" element={<Navigate to="/notes" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
     )
 }

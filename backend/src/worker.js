@@ -25,6 +25,29 @@ app.use(
 
 app.use("*", secureHeaders())
 app.use("*", logger())
+app.use("*", async (c, next) => {
+    const limiter = c.env.API_LIMITER
+
+    if (!limiter) {
+        return next()
+    }
+
+    const { success } = await limiter.limit({
+        key: c.req.header("CF-Connecting-IP") || "unknown",
+    })
+
+    if (!success) {
+        return c.json(
+            {
+                success: false,
+                message: "Too many requests. Please try again later.",
+            },
+            429,
+        )
+    }
+
+    return next()
+})
 
 app.get("/api/health", (c) => {
     return c.json({

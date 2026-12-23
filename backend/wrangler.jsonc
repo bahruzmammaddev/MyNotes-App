@@ -3,19 +3,21 @@
     "name": "mynotes-api",
     "main": "src/worker.js",
     "compatibility_date": "2026-09-08",
+    "workers_dev": true,
+    "preview_urls": false,
 
     "secrets": {
         "required": ["JWT_SECRET"],
     },
     "vars": {
         "NODE_ENV": "production",
-        "CLIENT_URL": "https://mynotes-react.pages.dev",
+        "CLIENT_URL": "https://myappfornotes.pages.dev",
     },
     "d1_databases": [
         {
             "binding": "DB",
             "database_name": "mynotes-db",
-            "database_id": "c8ea1e5d-ccd8-49c2-a086-b485eb3e92ac",
+            "database_id": "ce40564e-cb9e-49ac-a2a0-6900e779f914",
         },
     ],
     "ratelimits": [

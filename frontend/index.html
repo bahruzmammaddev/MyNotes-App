@@ -2,12 +2,69 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>frontend</title>
+        <meta name="theme-color" content="#ffffff" />
+        <meta
+            name="description"
+            content="Create, organize, and manage your personal notes online with MyNotes, a simple notes app with account-based access."
+        />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <link rel="canonical" href="https://myappfornotes.pages.dev/" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <title>MyNotes — Simple, Private Online Notes</title>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="MyNotes" />
+        <meta property="og:title" content="MyNotes — Simple, Private Online Notes" />
+        <meta
+            property="og:description"
+            content="Write, organize, and manage your notes in one straightforward online workspace."
+        />
+        <meta property="og:url" content="https://myappfornotes.pages.dev/" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="MyNotes — Simple, Private Online Notes" />
+        <meta
+            name="twitter:description"
+            content="Write, organize, and manage your notes in one straightforward online workspace."
+        />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "WebApplication",
+                "name": "MyNotes",
+                "url": "https://myappfornotes.pages.dev/",
+                "description": "A simple online notes app for writing, organizing, and managing personal notes.",
+                "applicationCategory": "ProductivityApplication",
+                "operatingSystem": "Any",
+                "isAccessibleForFree": true
+            }
+        </script>
     </head>
     <body>
-        <div id="root"></div>
+        <div id="root">
+            <main class="min-h-screen bg-white text-gray-950">
+                <section class="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+                    <p class="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-violet-700">
+                        A simple online notes app
+                    </p>
+                    <h1 class="max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl">
+                        A calm, private place for everything you want to remember.
+                    </h1>
+                    <p class="mt-6 max-w-2xl text-lg leading-8 text-gray-600">
+                        MyNotes helps you write, organize, and find your personal notes from any
+                        browser. Create an account and keep your ideas together in one straightforward
+                        workspace.
+                    </p>
+                    <p class="mt-9">
+                        <a
+                            class="rounded-md bg-gray-950 px-5 py-3 text-sm font-semibold text-white"
+                            href="/register"
+                        >
+                            Create your free account
+                        </a>
+                    </p>
+                </section>
+            </main>
+        </div>
         <script type="module" src="/src/main.jsx"></script>
     </body>
 </html>
